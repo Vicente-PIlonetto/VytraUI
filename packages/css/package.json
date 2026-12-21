@@ -1,0 +1,22 @@
+{
+  "name": "@vytra/css",
+  "version": "0.1.0",
+  "description": "Vytra UI em CSS puro: tokens + classes de componentes (.vytra-btn, .vytra-surface, .vytra-card…).",
+  "license": "UNLICENSED",
+  "author": "Vicente Pilonetto",
+  "main": "./dist/vytra.css",
+  "style": "./dist/vytra.css",
+  "exports": {
+    ".": "./dist/vytra.css",
+    "./components.css": "./dist/components.css"
+  },
+  "files": ["dist"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "echo 'sem TypeScript'"
+  },
+  "devDependencies": {
+    "@vytra/tokens": "workspace:*"
+  }
+}

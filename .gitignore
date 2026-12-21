@@ -1,0 +1,10 @@
+node_modules/
+dist/
+!packages/css/dist/
+*.tsbuildinfo
+__pycache__/
+*.egg-info/
+.venv/
+build/
+.pytest_cache/
+.DS_Store

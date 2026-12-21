@@ -1,0 +1,78 @@
+/* Gerado por scripts/build-tokens.mjs a partir de tokens/vytra.tokens.json. Não edite à mão. */
+:root {
+  --vytra-radius-sm: 2px;
+  --vytra-radius-md: 4px;
+  --vytra-radius-lg: 8px;
+  --vytra-space-xs: 4px;
+  --vytra-space-sm: 8px;
+  --vytra-space-md: 16px;
+  --vytra-space-lg: 24px;
+  --vytra-space-xl: 32px;
+  --vytra-blur: 20px;
+  --vytra-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --vytra-transition: 180ms ease;
+  --vytra-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --vytra-text-caption: 12px;
+  --vytra-text-label: 13px;
+  --vytra-text-body: 15px;
+  --vytra-text-subtitle: 18px;
+  --vytra-text-title: 24px;
+  --vytra-text-display: 32px;
+}
+
+/* Dark é o padrão. */
+:root,
+[data-vytra-theme="dark"] {
+  color-scheme: dark;
+  --vytra-bg: #10141c;
+  --vytra-text: #f1f5f9;
+  --vytra-muted: #a3aec2;
+  --vytra-accent: #8bbcea;
+  --vytra-on-accent: #10141c;
+  --vytra-glass: rgba(255, 255, 255, 0.07);
+  --vytra-glass-solid: #1a1f29;
+  --vytra-border: rgba(255, 255, 255, 0.14);
+  --vytra-danger: #f2a7a0;
+}
+
+[data-vytra-theme="light"] {
+  color-scheme: light;
+  --vytra-bg: #eef2f7;
+  --vytra-text: #10141c;
+  --vytra-muted: #4a5568;
+  --vytra-accent: #2f6ea8;
+  --vytra-on-accent: #ffffff;
+  --vytra-glass: rgba(255, 255, 255, 0.55);
+  --vytra-glass-solid: #ffffff;
+  --vytra-border: rgba(16, 20, 28, 0.12);
+  --vytra-danger: #b4382c;
+}
+
+[data-vytra-theme="oled"] {
+  color-scheme: dark;
+  --vytra-bg: #000000;
+  --vytra-text: #f1f5f9;
+  --vytra-muted: #a3aec2;
+  --vytra-accent: #8bbcea;
+  --vytra-on-accent: #000000;
+  --vytra-glass: rgba(255, 255, 255, 0.06);
+  --vytra-glass-solid: #0d0d0f;
+  --vytra-border: rgba(255, 255, 255, 0.12);
+  --vytra-danger: #f2a7a0;
+}
+
+/* Tema automático: segue o sistema. */
+@media (prefers-color-scheme: light) {
+  [data-vytra-theme="auto"] {
+    color-scheme: light;
+    --vytra-bg: #eef2f7;
+    --vytra-text: #10141c;
+    --vytra-muted: #4a5568;
+    --vytra-accent: #2f6ea8;
+    --vytra-on-accent: #ffffff;
+    --vytra-glass: rgba(255, 255, 255, 0.55);
+    --vytra-glass-solid: #ffffff;
+    --vytra-border: rgba(16, 20, 28, 0.12);
+    --vytra-danger: #b4382c;
+  }
+}

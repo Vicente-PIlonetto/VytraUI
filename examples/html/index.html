@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-vytra-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vytra UI — HTML puro</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="../../packages/css/dist/vytra.css">
+  <style>
+    main { max-width: 960px; margin: 0 auto; padding: var(--vytra-space-lg); display: grid; gap: var(--vytra-space-lg); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--vytra-space-md); }
+    .row { display: flex; gap: var(--vytra-space-sm); flex-wrap: wrap; }
+  </style>
+</head>
+<body class="vytra-root">
+  <nav class="vytra-surface vytra-nav" aria-label="Principal">
+    <span class="vytra-nav__brand">Vytra</span>
+    <ul class="vytra-nav__links">
+      <li><a class="vytra-nav__link" href="#" aria-current="page">Início</a></li>
+      <li><a class="vytra-nav__link" href="#">Projetos</a></li>
+    </ul>
+    <select id="theme" class="vytra-input" aria-label="Tema">
+      <option>dark</option><option>light</option><option>oled</option><option>auto</option>
+    </select>
+  </nav>
+  <main>
+    <div class="grid">
+      <div class="vytra-surface vytra-card"><p class="vytra-card__meta">Entregas</p><h3 class="vytra-card__title">18 de 24</h3></div>
+      <div class="vytra-surface vytra-card"><p class="vytra-card__meta">Prazo</p><h3 class="vytra-card__title">3 dias</h3></div>
+      <div class="vytra-surface vytra-card"><p class="vytra-card__meta">Equipe</p><h3 class="vytra-card__title">6</h3></div>
+    </div>
+    <div class="vytra-field">
+      <label class="vytra-field__label" for="email">E-mail</label>
+      <input class="vytra-input" id="email" placeholder="voce@exemplo.com">
+    </div>
+    <div class="row">
+      <button class="vytra-btn vytra-btn--primary">Salvar</button>
+      <button class="vytra-btn">Cancelar</button>
+      <button class="vytra-btn vytra-btn--ghost">Mais</button>
+    </div>
+  </main>
+  <script>
+    document.getElementById("theme").addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-vytra-theme", e.target.value);
+    });
+  </script>
+</body>
+</html>
