@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-vytra-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vytra UI — vitrine</title>
+  <link rel="stylesheet" href="../packages/css/dist/vytra.css">
+  <style>
+    body { margin: 0; min-height: 100vh; }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(520px 320px at 12% 18%, color-mix(in srgb, var(--vytra-accent) 26%, transparent), transparent 70%),
+        radial-gradient(460px 300px at 88% 78%, color-mix(in srgb, var(--vytra-muted) 18%, transparent), transparent 70%);
+    }
+    [data-vytra-theme="oled"] body::before { opacity: .55; }
+    .nav { border-radius: 0; border-width: 0 0 1px; }
+    .mark { margin-right: 10px; fill: var(--vytra-accent); }
+    .brand { display: flex; align-items: center; }
+    main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 40px; display: grid; gap: 24px; }
+    h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 300; letter-spacing: -.02em; }
+    .lead { margin: 8px 0 0; color: var(--vytra-muted); font-size: 16px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .tiles .w2 { grid-column: span 2; }
+    .accent { background: var(--vytra-accent); border-color: var(--vytra-accent); color: var(--vytra-on-accent); }
+    .accent .vytra-card__meta, .accent .vytra-card__body { color: inherit; opacity: .8; }
+    .big { font-size: 34px; font-weight: 300; letter-spacing: -.02em; margin: 0; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: auto; }
+    .bars span { flex: 1; background: var(--vytra-accent); border-radius: 2px 2px 0 0; }
+    .bars span:nth-child(odd) { opacity: .45; }
+    .prog { height: 6px; background: var(--vytra-border); border-radius: 2px; overflow: hidden; }
+    .prog i { display: block; height: 100%; width: 75%; background: var(--vytra-on-accent); opacity: .85; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .panel { padding: 24px; display: grid; gap: 16px; border-radius: var(--vytra-radius-lg); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .task { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--vytra-border); font-size: 14px; }
+    .task:first-child { border-top: 0; }
+    .chk { width: 16px; height: 16px; border: 1px solid var(--vytra-muted); border-radius: 2px; }
+    .chk.on { background: var(--vytra-accent); border-color: var(--vytra-accent); }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--vytra-border); }
+    .tabs span { padding: 8px 14px; font-size: 13px; font-weight: 500; color: var(--vytra-muted); }
+    .tabs span.on { color: var(--vytra-text); box-shadow: inset 0 -2px var(--vytra-accent); }
+    .stage { position: relative; min-height: 250px; border-radius: var(--vytra-radius-lg); overflow: hidden; }
+    .stage .vytra-modal-backdrop { background: color-mix(in srgb, var(--vytra-text) 14%, transparent); }
+    .stage .vytra-modal { animation: none; }
+  </style>
+</head>
+<body class="vytra-root">
+  <nav class="vytra-surface vytra-nav nav" aria-label="Principal">
+    <span class="vytra-nav__brand brand"><svg class="mark" viewBox="0 0 120 80" width="36" height="24" aria-hidden="true"><g><rect x="0" y="0" width="20" height="20" rx="2"/><rect x="100" y="0" width="20" height="20" rx="2"/><rect x="25" y="30" width="20" height="20" rx="2" opacity=".6"/><rect x="75" y="30" width="20" height="20" rx="2" opacity=".6"/><rect x="50" y="60" width="20" height="20" rx="2"/></g></svg>Vytra UI</span>
+    <ul class="vytra-nav__links">
+      <li><a class="vytra-nav__link" href="#" aria-current="page">Início</a></li>
+      <li><a class="vytra-nav__link" href="#">Projetos</a></li>
+      <li><a class="vytra-nav__link" href="#">Relatórios</a></li>
+    </ul>
+    <button class="vytra-btn vytra-btn--primary">Novo projeto</button>
+  </nav>
+
+  <main>
+    <header id="hero">
+      <h1>Geometria, vidro e profundidade.</h1>
+      <p class="lead">Componentes do Vytra UI no tema <b id="theme-name">Dark</b>.</p>
+    </header>
+
+    <section class="tiles" id="tiles">
+      <div class="vytra-surface vytra-card accent w2">
+        <p class="vytra-card__meta">Entregas da semana</p>
+        <p class="big">18 de 24</p>
+        <div class="prog"><i></i></div>
+      </div>
+      <div class="vytra-surface vytra-card"><p class="vytra-card__meta">Prazo</p><p class="big">3 dias</p></div>
+      <div class="vytra-surface vytra-card"><p class="vytra-card__meta">Equipe</p><p class="big">6</p></div>
+      <div class="vytra-surface vytra-card w2">
+        <p class="vytra-card__meta">Atividade</p>
+        <div class="bars"><span style="height:40%"></span><span style="height:62%"></span><span style="height:48%"></span><span style="height:80%"></span><span style="height:66%"></span><span style="height:92%"></span><span style="height:74%"></span></div>
+      </div>
+      <div class="vytra-surface vytra-card w2">
+        <p class="vytra-card__meta">Hoje</p>
+        <div>
+          <div class="task"><span class="chk on"></span>Revisar layout da home</div>
+          <div class="task"><span class="chk on"></span>Aprovar paleta</div>
+          <div class="task"><span class="chk"></span>Testar tema OLED</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="vytra-surface panel" id="form">
+        <div class="tabs"><span class="on">Conta</span><span>Segurança</span><span>Planos</span></div>
+        <div class="vytra-field">
+          <label class="vytra-field__label" for="nome">Nome</label>
+          <input class="vytra-input" id="nome" value="Vicente Pilonetto">
+        </div>
+        <div class="vytra-field">
+          <label class="vytra-field__label" for="email">E-mail</label>
+          <input class="vytra-input" id="email" value="vicente@" aria-invalid="true" aria-describedby="e1">
+          <span class="vytra-field__hint vytra-field__hint--error" id="e1">Digite um e-mail válido.</span>
+        </div>
+        <div class="row" id="buttons">
+          <button class="vytra-btn vytra-btn--primary">Salvar</button>
+          <button class="vytra-btn">Cancelar</button>
+          <button class="vytra-btn vytra-btn--ghost">Mais opções</button>
+          <button class="vytra-btn vytra-btn--primary" disabled>Enviando…</button>
+        </div>
+      </div>
+
+      <div class="vytra-surface stage" id="modal">
+        <div class="vytra-modal-backdrop">
+          <div class="vytra-surface vytra-modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+            <h2 class="vytra-modal__title" id="mt">Excluir projeto?</h2>
+            <p class="vytra-modal__body">Esta ação não pode ser desfeita.</p>
+            <div class="vytra-modal__actions">
+              <button class="vytra-btn vytra-btn--ghost">Cancelar</button>
+              <button class="vytra-btn vytra-btn--primary">Excluir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const t = new URLSearchParams(location.search).get("theme");
+    if (t) document.documentElement.setAttribute("data-vytra-theme", t);
+    const names = { dark: "Dark", light: "Light", oled: "OLED", auto: "Auto" };
+    document.getElementById("theme-name").textContent = names[t || "dark"];
+  </script>
+</body>
+</html>

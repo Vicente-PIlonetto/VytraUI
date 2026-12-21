@@ -51,6 +51,8 @@ def main() -> None:
 
     progress = QProgressBar()
     progress.setValue(75)
+    progress.setTextVisible(False)
+    progress.setFixedHeight(6)
     root.addWidget(progress)
 
     tabs = QTabWidget()
