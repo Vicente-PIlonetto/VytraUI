@@ -5,9 +5,10 @@
   "author": "Vicente Pilonetto",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "build": "pnpm tokens && pnpm -r build && node scripts/sync-python.mjs",
+    "build": "pnpm tokens && pnpm -r build && node scripts/sync-python.mjs && node scripts/sync-docs.mjs",
     "typecheck": "pnpm -r typecheck",
-    "test:py": "cd python && python -m pytest -q"
+    "test:py": "cd python && python -m pytest -q",
+    "test": "pnpm --filter @vytra/react test"
   },
   "devDependencies": {
     "typescript": "5.6.3"
