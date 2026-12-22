@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://vicente-pilonetto.github.io/VytraUI/"><b>Documentação</b></a> ·
   <a href="#-começo-rápido">Começo rápido</a> ·
   <a href="#-componentes">Componentes</a> ·
   <a href="#-python-e-qt">Python e Qt</a> ·
@@ -147,7 +148,16 @@ export default function App() {
 | Card / tile | `<Card meta title onClick>` | `.vytra-card` | `QFrame` com `vytra="card"` |
 | Navegação | `<Navbar items active>` | `.vytra-nav` | `QMenuBar`, `QTabBar` |
 | Modal | `<Modal open title actions>` | `.vytra-modal` | `QDialog` |
-| Abas, listas, progresso, tooltip | em breve | em breve | ✓ |
+| Badge | `<Badge tone>` | `.vytra-badge` | `QLabel` |
+| Abas | `<Tabs items value onChange>` | `.vytra-tabs`, `.vytra-tab` | `QTabWidget`, `QTabBar` |
+| Lista | `<List>` + `<ListItem>` | `.vytra-list` | `QListView`, `QTreeView` |
+| Menu lateral | `<Sidebar>` + `<SidebarItem>` | `.vytra-sidebar` | — |
+| Notificação | `<ToastProvider>` + `useToast()` | `.vytra-toast` | — |
+| Progresso | `<Progress value label>` | `.vytra-progress` | `QProgressBar` |
+| Tooltip | `<Tooltip content>` | `.vytra-tooltip` | `QToolTip` |
+| Carregamento | `<Spinner>`, `<Skeleton>` | `.vytra-spinner`, `.vytra-skeleton` | — |
+
+Cada componente tem demonstração ao vivo, código em HTML e React e a lista de propriedades na [documentação](https://vicente-pilonetto.github.io/VytraUI/).
 
 ## 🐍 Python e Qt
 
@@ -215,15 +225,16 @@ packages/css       @vytra/css  (dist/vytra.css fica versionado para o CDN)
 packages/react     @vytra/react
 python/            vytra-ui para Python
 examples/          exemplo em HTML puro
-docs/              vitrine e imagens deste README
+docs/              site de documentação (GitHub Pages), vitrine e imagens
 ```
 
 ## 🛠 Desenvolver
 
 ```bash
 pnpm install
-pnpm build                     # gera tokens e compila todos os pacotes
+pnpm build                     # gera tokens, compila os pacotes e atualiza docs/ e o Python
 pnpm typecheck
+pnpm test                      # testes dos componentes React
 cd python && pip install -e ".[dev]" && pytest
 ```
 
@@ -231,8 +242,9 @@ Para atualizar os prints, abra [`docs/showcase.html`](docs/showcase.html) (aceit
 
 ## 🗺 Próximos passos
 
-- [ ] Abas, listas, notificações, progresso, tooltip e loading no React e no CSS
-- [ ] Menu lateral responsivo
+- [x] Abas, listas, notificações, progresso, tooltip e loading no React e no CSS
+- [x] Menu lateral
+- [x] Site de documentação no GitHub Pages
 - [ ] Publicar no npm e no PyPI
 - [ ] Temas para Jetpack Compose, SwiftUI e Flutter a partir dos mesmos tokens
 

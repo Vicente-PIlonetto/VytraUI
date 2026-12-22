@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-vytra-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vytra UI · Documentação</title>
+<meta name="description" content="Documentação do Vytra UI: design system com geometria Metro, vidro fosco e profundidade discreta, para CSS, React e Python/Qt.">
+<meta name="theme-color" content="#10141c">
+<meta property="og:title" content="Vytra UI · Documentação">
+<meta property="og:description" content="Geometria, transparência e profundidade. Tokens, componentes e guias para CSS, React e Python/Qt.">
+<meta property="og:image" content="https://vicente-pilonetto.github.io/VytraUI/images/showcase-dark.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 97'%3E%3Cg fill='%238bbcea'%3E%3Crect width='28' height='28' rx='2'/%3E%3Crect x='112' width='28' height='28' rx='2'/%3E%3Crect x='56' y='68' width='28' height='28' rx='2'/%3E%3C/g%3E%3Cg fill='%23a3aec2'%3E%3Crect x='28' y='34' width='28' height='28' rx='2'/%3E%3Crect x='84' y='34' width='28' height='28' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/vytra.css">
+<style>
+:root{--top:60px;--side:260px;--ease:cubic-bezier(.2,.8,.2,1);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px)}
+body{margin:0;font-size:15px;line-height:1.65;overflow-x:clip}
+a{color:var(--vytra-accent)}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.12}
+p{margin:0}
+[hidden]{display:none!important}
+code,pre{font-family:var(--mono);font-size:13px}
+:not(pre)>code{padding:1px 6px;border-radius:var(--vytra-radius-sm);background:var(--vytra-glass);border:1px solid var(--vytra-border);font-size:12.5px;white-space:nowrap}
+.muted{color:var(--vytra-muted)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99}.skip:focus{left:16px}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 420px at 8% 0%,color-mix(in srgb,var(--vytra-accent) 16%,transparent),transparent 70%),radial-gradient(520px 380px at 100% 100%,color-mix(in srgb,var(--vytra-muted) 10%,transparent),transparent 70%)}
+[data-vytra-theme=oled] .glow{opacity:.5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="vytra-root">
+<a class="skip vytra-btn vytra-btn--primary" href="#conteudo">Pular para o conteúdo</a>
+<div class="glow" aria-hidden="true"></div>
+
+<style>
+.topbar{position:sticky;top:0;z-index:40;height:var(--top);display:flex;align-items:center;gap:16px;padding:0 20px;border-radius:0;border-width:0 0 1px;box-shadow:none}
+.brand{display:flex;align-items:center;gap:12px;color:var(--vytra-text);text-decoration:none;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.mark{display:block;width:34px;height:auto}
+.mark .t{fill:var(--vytra-accent)}.mark .g{fill:var(--vytra-muted);fill-opacity:.35;stroke:var(--vytra-text);stroke-opacity:.45}
+.topbar .grow{flex:1}
+.seg{display:flex;padding:3px;gap:2px;box-shadow:none}
+.seg button{min-height:30px;padding:0 10px;border:0;border-radius:var(--vytra-radius-sm);background:none;color:var(--vytra-muted);font:500 12px var(--vytra-font);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--vytra-accent);color:var(--vytra-on-accent)}
+.swatches{display:flex;gap:6px}
+.swatches button{width:20px;height:20px;padding:0;border-radius:var(--vytra-radius-sm);border:1px solid var(--vytra-border);cursor:pointer}
+.swatches button[aria-pressed=true]{outline:2px solid var(--vytra-text);outline-offset:2px}
+.menu-btn{display:none}
+@media(max-width:1000px){.swatches{display:none}.menu-btn{display:inline-flex}}
+@media(max-width:560px){.topbar .gh{display:none}.brand span{display:none}}
+</style>
+<header class="topbar vytra-surface">
+  <button class="vytra-btn vytra-btn--ghost menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button>
+  <a class="brand" href="#introducao">
+    <svg class="mark" viewBox="0 0 140 97" aria-hidden="true"><rect class="t" width="28" height="28" rx="2"/><rect class="g" x="28.5" y="34.5" width="27" height="27" rx="2"/><rect class="t" x="56" y="68" width="28" height="28" rx="2"/><rect class="g" x="84.5" y="34.5" width="27" height="27" rx="2"/><rect class="t" x="112" width="28" height="28" rx="2"/></svg>
+    <span>Vytra UI</span>
+  </a>
+  <span class="vytra-badge">v0.1</span>
+  <span class="grow"></span>
+  <div class="swatches" role="group" aria-label="Cor de destaque"></div>
+  <div class="seg vytra-surface" role="group" aria-label="Tema">
+    <button data-th="dark" aria-pressed="true">Dark</button><button data-th="light" aria-pressed="false">Light</button><button data-th="oled" aria-pressed="false">OLED</button><button data-th="auto" aria-pressed="false">Auto</button>
+  </div>
+  <a class="vytra-btn gh" href="https://github.com/Vicente-PIlonetto/VytraUI">GitHub</a>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:40px;max-width:1360px;margin:0 auto;padding:0 24px}
+.side{position:sticky;top:calc(var(--top) + 16px);align-self:start;height:calc(100vh - var(--top) - 32px);overflow:auto;width:auto;margin-top:16px;scrollbar-width:thin}
+.content{padding:40px 0 120px;max-width:900px}
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:fixed;left:12px;top:calc(var(--top) + 8px);z-index:45;width:min(300px,calc(100vw - 24px));height:auto;max-height:calc(100vh - var(--top) - 24px);margin:0;background:var(--vytra-glass-solid);transform:translateX(-110%);transition:transform .3s var(--ease);box-shadow:var(--vytra-shadow)}
+  .side.open{transform:none}
+}
+</style>
+<div class="layout">
+  <nav class="side vytra-surface vytra-sidebar" id="side" aria-label="Documentação"></nav>
+
+  <main class="content" id="conteudo">
+<style>
+.hero{padding:24px 0 48px;border-bottom:1px solid var(--vytra-border);margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.hero h1 b{font-weight:300;color:var(--vytra-accent)}
+.hero .lead{font-size:19px;margin-top:18px;max-width:58ch;color:var(--vytra-muted)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero .cta a{text-decoration:none}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.pillar{padding:18px;display:flex;flex-direction:column;gap:6px}
+.pillar b{font-weight:500}
+.pillar p{font-size:14px;color:var(--vytra-muted)}
+.pillar:first-child{background:var(--vytra-accent);border-color:var(--vytra-accent);color:var(--vytra-on-accent)}
+.pillar:first-child p{color:inherit;opacity:.8}
+@media(max-width:700px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="introducao">
+  <h1>Geometria, <b>vidro</b><br>e profundidade.</h1>
+  <p class="lead">O Vytra UI é um design system para interfaces modernas e funcionais. Uma única fonte de tokens gera o CSS, os componentes React e o tema para Python/Qt, então a mesma interface vale para web, desktop e mobile.</p>
+  <div class="cta">
+    <a class="vytra-btn vytra-btn--primary" href="#instalacao">Começar</a>
+    <a class="vytra-btn" href="#botao">Ver componentes</a>
+    <a class="vytra-btn vytra-btn--ghost" href="showcase.html">Vitrine</a>
+  </div>
+  <div class="pillars">
+    <div class="pillar vytra-surface"><b>Metro</b><p>Blocos retangulares, grade modular, hierarquia por alinhamento e contraste.</p></div>
+    <div class="pillar vytra-surface"><b>Glassmorphism</b><p>Superfícies translúcidas com blur, borda fina e fallback sólido.</p></div>
+    <div class="pillar vytra-surface"><b>Neumorphism</b><p>Profundidade discreta, sombras suaves e resposta tátil curta.</p></div>
+  </div>
+</section>
+
+<style>
+.doc{padding:48px 0 8px;border-bottom:1px solid var(--vytra-border)}
+.doc:last-of-type{border-bottom:0}
+.doc>h2{font-size:clamp(28px,3.4vw,36px);display:flex;align-items:center;gap:12px}
+.doc>h2 a.anchor{opacity:0;font-size:18px;text-decoration:none;color:var(--vytra-muted);transition:opacity .15s}
+.doc>h2:hover a.anchor,.doc>h2 a.anchor:focus{opacity:1}
+.doc .kicker{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--vytra-accent);margin-bottom:8px}
+.doc>p,.doc .text p{margin-top:12px;max-width:70ch;color:var(--vytra-muted)}
+.doc .text p strong{color:var(--vytra-text);font-weight:500}
+.doc h3{font-size:18px;font-weight:500;margin:28px 0 10px;letter-spacing:0}
+.doc ul.rules{margin:12px 0 0;padding-left:20px;color:var(--vytra-muted)}
+.doc ul.rules li{margin:6px 0}
+.doc ul.rules li::marker{color:var(--vytra-accent)}
+.doc ul.rules b{color:var(--vytra-text);font-weight:500}
+
+.demo{position:relative;margin-top:20px;padding:28px;border-radius:var(--vytra-radius-lg) var(--vytra-radius-lg) 0 0;border:1px solid var(--vytra-border);border-bottom:0;overflow:hidden;background:
+  radial-gradient(380px 220px at 12% 10%,color-mix(in srgb,var(--vytra-accent) 18%,transparent),transparent 70%),
+  radial-gradient(320px 200px at 90% 100%,color-mix(in srgb,var(--vytra-muted) 14%,transparent),transparent 70%);}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.demo .stack{display:grid;gap:14px}
+.code{border:1px solid var(--vytra-border);border-radius:0 0 var(--vytra-radius-lg) var(--vytra-radius-lg);background:var(--vytra-glass-solid);overflow:hidden}
+.code-bar{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--vytra-border)}
+.code-bar .vytra-tab{min-height:32px;font-size:12px;padding:0 12px}
+.code-bar .copy{margin-left:auto;min-height:30px;padding:0 12px;font-size:12px}
+.code pre{margin:0;padding:16px 18px;overflow:auto;max-height:420px;line-height:1.6;color:var(--vytra-text)}
+.code .tok-tag{color:var(--vytra-accent)}.code .tok-attr{color:var(--vytra-muted)}.code .tok-str{color:#c9b3f0}
+[data-vytra-theme=light] .code .tok-str{color:#6a3fb0}
+.props{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.props th,.props td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--vytra-border);vertical-align:top}
+.props th{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--vytra-muted)}
+.props td:nth-child(2){color:var(--vytra-muted)}
+.props-wrap{overflow-x:auto}
+</style>
+
+<section class="doc" id="instalacao">
+  <span class="kicker">Começar</span>
+  <h2>Instalação</h2>
+  <p>O Vytra tem quatro pacotes que saem dos mesmos tokens. Escolha o que combina com o seu projeto; o CSS sozinho já basta para qualquer página.</p>
+  <div class="props-wrap"><table class="props">
+    <thead><tr><th>Pacote</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td><code>@vytra/css</code></td><td>CSS puro com tokens e componentes. HTML, Electron, Tauri, Vue, Svelte, Angular.</td></tr>
+      <tr><td><code>@vytra/react</code></td><td>Componentes React com TypeScript, tema e acessibilidade.</td></tr>
+      <tr><td><code>@vytra/tokens</code></td><td>Só os tokens, em CSS e TypeScript, com <code>applyTheme()</code>.</td></tr>
+      <tr><td><code>vytra-ui</code></td><td>Python: tema para Qt (PySide6/PyQt) e o mesmo CSS para Flask, Django, FastAPI e Streamlit.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>HTML, sem instalar nada</h3>
+  <div class="code" data-code="install-html"></div>
+  <h3>React</h3>
+  <div class="code" data-code="install-react"></div>
+  <h3>Python</h3>
+  <div class="code" data-code="install-python"></div>
+</section>
+
+<section class="doc" id="temas">
+  <span class="kicker">Começar</span>
+  <h2>Temas</h2>
+  <p>Todos os temas usam os mesmos componentes, espaços e regras geométricas. Mude o tema com o atributo <code>data-vytra-theme</code> no <code>&lt;html&gt;</code> (ou em qualquer elemento) e a cor de destaque com a variável <code>--vytra-accent</code>. Experimente os botões do topo desta página.</p>
+  <div class="demo"><div class="row" id="theme-demo"></div></div>
+  <div class="code" data-code="themes"></div>
+</section>
+
+<section class="doc" id="principios">
+  <span class="kicker">Fundamentos</span>
+  <h2>Princípios</h2>
+  <p>Toda interface Vytra transmite <strong>geometria, transparência, profundidade, fluidez e funcionalidade</strong>. Experiência de uso, consistência, desempenho e acessibilidade vêm antes de qualquer efeito.</p>
+  <ul class="rules">
+    <li><b>Função antes do enfeite.</b> Todo elemento visual tem um motivo. Nada de gradientes saturados, neon, sombras pesadas ou cara de template.</li>
+    <li><b>Hierarquia por alinhamento e contraste,</b> não por decoração. Títulos leves, texto secundário em <code>muted</code>.</li>
+    <li><b>Vidro com propósito.</b> Transparência só onde ajuda a dar contexto, e nunca à custa da leitura.</li>
+    <li><b>Um destaque por área.</b> A cor de destaque marca a ação principal, a seleção e o foco.</li>
+    <li><b>Nativo em cada plataforma.</b> Os princípios valem em todo lugar; a tecnologia é a de cada plataforma.</li>
+  </ul>
+</section>
+
+<style>
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
+.sw{border:1px solid var(--vytra-border);border-radius:var(--vytra-radius-md);overflow:hidden;background:var(--vytra-glass-solid)}
+.sw i{display:block;height:72px;border-bottom:1px solid var(--vytra-border);background-image:linear-gradient(45deg,var(--vytra-border) 25%,transparent 25%,transparent 75%,var(--vytra-border) 75%),linear-gradient(45deg,var(--vytra-border) 25%,transparent 25%,transparent 75%,var(--vytra-border) 75%);background-size:12px 12px;background-position:0 0,6px 6px;position:relative}
+.sw i::after{content:"";position:absolute;inset:0;background:var(--c)}
+.sw div{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.sw b{font-weight:500;font-size:13px}
+.sw code{font-size:11.5px;color:var(--vytra-muted);background:none;border:0;padding:0;white-space:normal;overflow-wrap:anywhere}
+.sw small{font-size:12px;color:var(--vytra-muted);line-height:1.4}
+</style>
+<section class="doc" id="cores">
+  <span class="kicker">Fundamentos</span>
+  <h2>Cores</h2>
+  <p>As cores vêm dos tokens e mudam com o tema. Os valores abaixo são lidos ao vivo da página, então mudam quando você troca o tema no topo. Texto principal e destaque passam em contraste WCAG AA nos três temas.</p>
+  <div class="swatch-grid" id="swatches"></div>
+</section>
+
+<style>
+.type-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--vytra-border)}
+.type-row:last-child{border-bottom:0}
+.type-row code{background:none;border:0;padding:0;color:var(--vytra-muted)}
+@media(max-width:600px){.type-row{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="doc" id="tipografia">
+  <span class="kicker">Fundamentos</span>
+  <h2>Tipografia</h2>
+  <p>Fonte sans-serif: Inter, Segoe UI ou a nativa da plataforma (<code>--vytra-font</code>). Títulos em pesos leves ou médios; a hierarquia vem do tamanho e do contraste.</p>
+  <div class="demo" style="border-radius:var(--vytra-radius-lg);border-bottom:1px solid var(--vytra-border)" id="type-scale"></div>
+</section>
+
+<style>
+.scale{display:grid;gap:10px;margin-top:20px}
+.scale-row{display:grid;grid-template-columns:120px 64px minmax(0,1fr);gap:16px;align-items:center;font-size:14px}
+.scale-row code{background:none;border:0;padding:0;color:var(--vytra-muted)}
+.scale-row i{display:block;height:16px;background:var(--vytra-accent);border-radius:1px}
+.radius-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.radius-row div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--vytra-muted)}
+.radius-row i{display:block;width:88px;height:88px;background:var(--vytra-glass);border:2px solid var(--vytra-accent)}
+</style>
+<section class="doc" id="espaco">
+  <span class="kicker">Fundamentos</span>
+  <h2>Espaço e raio</h2>
+  <p>Espaçamento em múltiplos de 4 px. Raios discretos, entre 2 e 8 px: nada muito arredondado.</p>
+  <h3>Espaço</h3>
+  <div class="scale" id="space-scale"></div>
+  <h3>Raio</h3>
+  <div class="radius-row" id="radius-scale"></div>
+</section>
+
+<style>
+.surfaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.surfaces > div{padding:20px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.surfaces b{font-weight:500}.surfaces small{color:var(--vytra-muted);font-size:13px}
+.surf-solid{background:var(--vytra-glass-solid);border:1px solid var(--vytra-border);border-radius:var(--vytra-radius-md)}
+.surf-accent{background:var(--vytra-accent);color:var(--vytra-on-accent);border-radius:var(--vytra-radius-md)}
+.surf-accent small{color:inherit!important;opacity:.75}
+@media(max-width:700px){.surfaces{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="doc" id="superficies">
+  <span class="kicker">Fundamentos</span>
+  <h2>Superfícies</h2>
+  <p>A superfície de vidro (<code>.vytra-surface</code>) junta fundo translúcido, blur de fundo, borda fina e sombra suave. Onde o blur não existe (alguns navegadores, o Qt, aparelhos fracos), ela vira a versão sólida automaticamente.</p>
+  <div class="demo"><div class="surfaces">
+    <div class="vytra-surface"><b>Vidro</b><small>.vytra-surface</small></div>
+    <div class="surf-solid"><b>Sólida</b><small>--vytra-glass-solid</small></div>
+    <div class="surf-accent"><b>Destaque</b><small>--vytra-accent</small></div>
+  </div></div>
+  <div class="code" data-code="surface"></div>
+</section>
+
+<section class="doc" id="movimento">
+  <span class="kicker">Fundamentos</span>
+  <h2>Movimento</h2>
+  <ul class="rules">
+    <li><b>Curto:</b> transições entre 120 e 250 ms (<code>--vytra-transition</code> = 180 ms).</li>
+    <li><b>Simples:</b> opacidade, luz e pequenos deslocamentos. Nada de animação contínua só para enfeitar.</li>
+    <li><b>Com resposta:</b> todo hover, toque e seleção dá um retorno visual.</li>
+    <li><b>Respeita o sistema:</b> com "reduzir movimento" ligado, os componentes param as animações sozinhos.</li>
+  </ul>
+</section>
+
+<section class="doc" id="acessibilidade">
+  <span class="kicker">Fundamentos</span>
+  <h2>Acessibilidade</h2>
+  <ul class="rules">
+    <li><b>Contraste WCAG AA</b> em texto, bordas de controle e foco, nos três temas.</li>
+    <li><b>Foco sempre visível:</b> anel de 2 px em <code>--vytra-accent</code>.</li>
+    <li><b>Teclado completo:</b> abas com setas, Home e End; modal fecha com Esc; tooltip some com Esc.</li>
+    <li><b>Alvos de toque</b> com pelo menos 40 a 44 px de altura.</li>
+    <li><b>Leitores de tela:</b> os componentes React já trazem os papéis e atributos ARIA certos.</li>
+  </ul>
+</section>
+
+<div id="components"></div>
+
+<style>
+.plat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.plat img{width:100%;border-radius:var(--vytra-radius-md);border:1px solid var(--vytra-border);display:block}
+@media(max-width:700px){.plat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="doc" id="react">
+  <span class="kicker">Plataformas</span>
+  <h2>React</h2>
+  <p>Envolva o app com <code>VytraProvider</code> para aplicar o tema e usar <code>useVytra()</code> em qualquer lugar. Para notificações, envolva também com <code>ToastProvider</code>.</p>
+  <div class="code" data-code="react-app"></div>
+</section>
+
+<section class="doc" id="python">
+  <span class="kicker">Plataformas</span>
+  <h2>Python e Qt</h2>
+  <p>O pacote <code>vytra-ui</code> aplica o tema inteiro num app PySide6 ou PyQt com uma linha. Botões, campos, abas, listas, progresso, barras de rolagem, menus e tooltips seguem o Vytra. O Qt não tem desfoque de fundo, então o vidro usa a versão sólida.</p>
+  <div class="plat"><img src="images/qt-dark.png" alt="App Qt com Vytra no tema Dark" loading="lazy"><img src="images/qt-light.png" alt="App Qt com Vytra no tema Light" loading="lazy"></div>
+  <div class="code" data-code="python-qt"></div>
+  <h3>Web em Python</h3>
+  <div class="code" data-code="python-web"></div>
+</section>
+
+<section class="doc" id="tokens-js">
+  <span class="kicker">Plataformas</span>
+  <h2>Tokens em código</h2>
+  <p>Todos os valores saem de <a href="https://github.com/Vicente-PIlonetto/VytraUI/blob/main/tokens/vytra.tokens.json"><code>tokens/vytra.tokens.json</code></a>. Edite esse arquivo e rode <code>pnpm build</code> para gerar CSS, TypeScript e Python de uma vez.</p>
+  <div class="code" data-code="tokens"></div>
+</section>
+  </main>
+</div>
+
+<style>
+.foot{border-top:1px solid var(--vytra-border);padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--vytra-muted);font-size:14px;max-width:1360px;margin:0 auto}
+.foot a{text-decoration:none}
+</style>
+<footer class="foot">
+  <span>Vytra UI · feito por <a href="https://vicente-pilonetto.github.io/Vicente-Pilonetto/">Vicente Pilonetto</a></span>
+  <span><a href="https://github.com/Vicente-PIlonetto/VytraUI">Código no GitHub</a> · <a href="showcase.html">Vitrine</a></span>
+</footer>
+
+<div class="vytra-toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const root = document.documentElement;
+
+/* ------------------------------------------------------------ code samples */
+const CODE = {
+  "install-html": { html: `<!DOCTYPE html>
+<html data-vytra-theme="dark">
+<head>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/Vicente-PIlonetto/VytraUI@main/packages/css/dist/vytra.css">
+</head>
+<body class="vytra-root">
+  <button class="vytra-btn vytra-btn--primary">Salvar</button>
+</body>
+</html>` },
+  "install-react": { bash: `# no repositório do Vytra
+pnpm install && pnpm build
+
+# no seu projeto
+pnpm add ../VytraUI/packages/react`, tsx: `import "@vytra/react/styles.css";
+import { VytraProvider, Button } from "@vytra/react";
+
+export default function App() {
+  return (
+    <VytraProvider theme="dark">
+      <Button variant="primary">Salvar</Button>
+    </VytraProvider>
+  );
+}` },
+  "install-python": { bash: `pip install "vytra-ui[qt] @ git+https://github.com/Vicente-PIlonetto/VytraUI.git#subdirectory=python"` },
+  themes: { html: `<!-- dark (padrão), light, oled ou auto -->
+<html data-vytra-theme="light">
+
+<!-- cor de destaque própria -->
+<html data-vytra-theme="dark" style="--vytra-accent: #9fd4c4">`, tsx: `import { applyTheme } from "@vytra/tokens";
+
+applyTheme("oled", { accent: "#9fd4c4" });
+
+// ou, dentro do VytraProvider:
+const { setTheme, setAccent } = useVytra();
+setTheme("light");`, python: `import vytra.qt
+
+vytra.qt.apply(app, theme="light", accent="#2f6ea8")` },
+  surface: { html: `<div class="vytra-surface">…</div>`, css: `.minha-superficie {
+  background: var(--vytra-glass);
+  backdrop-filter: blur(var(--vytra-blur));
+  border: 1px solid var(--vytra-border);
+  border-radius: var(--vytra-radius-md);
+  box-shadow: var(--vytra-shadow);
+}` },
+  "react-app": { tsx: `import "@vytra/react/styles.css";
+import { VytraProvider, ToastProvider, Navbar, Card, Button, useToast, useVytra } from "@vytra/react";
+
+function Toolbar() {
+  const { theme, setTheme } = useVytra();
+  const toast = useToast();
+  return (
+    <>
+      <Button variant="ghost" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>Tema</Button>
+      <Button variant="primary" onClick={() => toast.show({ title: "Salvo" })}>Salvar</Button>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <VytraProvider theme="dark" accent="#8bbcea">
+      <ToastProvider>
+        <Navbar brand="Vytra" items={[{ label: "Início" }, { label: "Projetos" }]} active="Início" actions={<Toolbar />} />
+        <Card meta="Entregas" title="18 de 24" />
+      </ToastProvider>
+    </VytraProvider>
+  );
+}` },
+  "python-qt": { python: `from PySide6.QtWidgets import QApplication, QFrame, QPushButton
+import vytra.qt
+
+app = QApplication([])
+vytra.qt.apply(app, theme="dark")          # dark, light, oled ou auto
+
+salvar = QPushButton("Salvar")
+salvar.setProperty("variant", "primary")   # primary ou ghost
+
+card = QFrame()
+card.setProperty("vytra", "card")          # superfície do Vytra` },
+  "python-web": { python: `from vytra.web import css, css_path
+
+# Flask
+@app.get("/vytra.css")
+def vytra_css():
+    return css(), 200, {"Content-Type": "text/css"}
+
+# Streamlit
+st.markdown(f"<style>{css()}</style>", unsafe_allow_html=True)` },
+  tokens: { ts: `import { tokens, cssVar } from "@vytra/tokens";
+
+tokens.themes.dark.accent;   // "#8bbcea"
+tokens.radius.md;            // "4px"
+cssVar("accent");            // "var(--vytra-accent)"`, python: `from vytra import get_theme
+
+t = get_theme("light")
+t["bg"], t["radius"]["md"], t["space"]["lg"]` },
+};
+
+/* ------------------------------------------------------------ components */
+const COMPONENTS = [
+  { id: "botao", name: "Botão", desc: "Retangular, raio de 4 px, altura mínima de 40 px. Use um único primário por área; o resto é padrão ou fantasma.",
+    html: `<button class="vytra-btn vytra-btn--primary">Salvar</button>
+<button class="vytra-btn">Cancelar</button>
+<button class="vytra-btn vytra-btn--ghost">Mais opções</button>
+<button class="vytra-btn vytra-btn--primary" disabled>Enviando…</button>`,
+    tsx: `<Button variant="primary">Salvar</Button>
+<Button>Cancelar</Button>
+<Button variant="ghost">Mais opções</Button>
+<Button variant="primary" disabled>Enviando…</Button>`,
+    props: [["variant", '"default" | "primary" | "ghost"', "Estilo do botão."], ["icon", "ReactNode", "Ícone antes do texto."], ["…", "ButtonHTMLAttributes", "Qualquer atributo de <button>."]] },
+  { id: "campo", name: "Campo", desc: "Sempre com rótulo visível. Dica e erro ficam ligados ao campo para leitores de tela.", layout: "stack",
+    html: `<div class="vytra-field">
+  <label class="vytra-field__label" for="nome">Nome</label>
+  <input class="vytra-input" id="nome" placeholder="Seu nome">
+  <span class="vytra-field__hint">Como você quer ser chamado.</span>
+</div>
+<div class="vytra-field">
+  <label class="vytra-field__label" for="email">E-mail</label>
+  <input class="vytra-input" id="email" value="vicente@" aria-invalid="true" aria-describedby="email-erro">
+  <span class="vytra-field__hint vytra-field__hint--error" id="email-erro">Digite um e-mail válido.</span>
+</div>`,
+    tsx: `<Input label="Nome" placeholder="Seu nome" hint="Como você quer ser chamado." />
+<Input label="E-mail" defaultValue="vicente@" error="Digite um e-mail válido." />`,
+    props: [["label", "string", "Rótulo visível (obrigatório)."], ["hint", "string", "Texto de ajuda."], ["error", "string", "Mensagem de erro; marca o campo como inválido."]] },
+  { id: "card", name: "Card", desc: "Superfície de vidro para agrupar conteúdo. Com onClick vira um tile interativo que sobe no hover.", layout: "grid",
+    html: `<div class="vytra-surface vytra-card">
+  <p class="vytra-card__meta">Entregas</p>
+  <h3 class="vytra-card__title">18 de 24</h3>
+  <div class="vytra-card__body">Faltam 6 nesta semana.</div>
+</div>
+<button class="vytra-surface vytra-card vytra-card--interactive">
+  <p class="vytra-card__meta">Backup</p>
+  <h3 class="vytra-card__title">Hoje, 09:40</h3>
+  <div class="vytra-card__body">Clique para ver detalhes.</div>
+</button>`,
+    tsx: `<Card meta="Entregas" title="18 de 24">Faltam 6 nesta semana.</Card>
+<Card meta="Backup" title="Hoje, 09:40" onClick={abrir}>Clique para ver detalhes.</Card>`,
+    props: [["meta", "string", "Rótulo curto acima do título."], ["title", "string", "Título."], ["onClick", "() => void", "Transforma o card em botão."]] },
+  { id: "badge", name: "Badge", desc: "Etiqueta curta para status, contagens e categorias.",
+    html: `<span class="vytra-badge">Rascunho</span>
+<span class="vytra-badge vytra-badge--accent">Publicado</span>
+<span class="vytra-badge vytra-badge--outline">Em revisão</span>
+<span class="vytra-badge vytra-badge--danger">Erro</span>`,
+    tsx: `<Badge>Rascunho</Badge>
+<Badge tone="accent">Publicado</Badge>
+<Badge tone="outline">Em revisão</Badge>
+<Badge tone="danger">Erro</Badge>`,
+    props: [["tone", '"default" | "accent" | "outline" | "danger"', "Cor da etiqueta."]] },
+  { id: "abas", name: "Abas", desc: "Alterne entre painéis do mesmo assunto. Navegue com as setas, Home e End. Clique numa aba e teste o teclado.", layout: "stack", interactive: "tabs",
+    html: `<div class="vytra-tabs" role="tablist" aria-label="Ajustes">
+  <button class="vytra-tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Conta</button>
+  <button class="vytra-tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Segurança</button>
+  <button class="vytra-tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Planos</button>
+</div>
+<div class="vytra-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">Dados da conta.</div>
+<div class="vytra-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>Senha e sessões.</div>
+<div class="vytra-tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>Seu plano atual.</div>`,
+    tsx: `<Tabs
+  label="Ajustes"
+  items={[
+    { id: "conta", label: "Conta", content: <p>Dados da conta.</p> },
+    { id: "seguranca", label: "Segurança", content: <p>Senha e sessões.</p> },
+    { id: "planos", label: "Planos", content: <p>Seu plano atual.</p> },
+  ]}
+/>`,
+    props: [["items", "TabItem[]", "{ id, label, content, disabled? }"], ["value / defaultValue", "string", "Aba aberta (controlada / inicial)."], ["onChange", "(id) => void", "Chamado ao trocar de aba."], ["label", "string", "Nome acessível do grupo."]] },
+  { id: "lista", name: "Lista", desc: "Itens com ícone, título, linha secundária e conteúdo à direita. Itens clicáveis viram botões ou links.", layout: "list",
+    html: `<ul class="vytra-list vytra-surface" aria-label="Projetos">
+  <li><button class="vytra-list__item" aria-pressed="true">
+    <span class="vytra-list__icon">▦</span>
+    <span class="vytra-list__text"><span class="vytra-list__title">Vytra UI</span><span class="vytra-list__meta">TypeScript · Python</span></span>
+    <span class="vytra-list__end">agora</span>
+  </button></li>
+  <li><button class="vytra-list__item">
+    <span class="vytra-list__icon">◷</span>
+    <span class="vytra-list__text"><span class="vytra-list__title">Listonatha</span><span class="vytra-list__meta">Kotlin · Compose</span></span>
+    <span class="vytra-list__end">2 h</span>
+  </button></li>
+</ul>`,
+    tsx: `<List label="Projetos">
+  <ListItem icon="▦" title="Vytra UI" meta="TypeScript · Python" end="agora" selected onClick={abrir} />
+  <ListItem icon="◷" title="Listonatha" meta="Kotlin · Compose" end="2 h" onClick={abrir} />
+</List>`,
+    props: [["title / meta", "ReactNode", "Texto principal e secundário."], ["icon / end", "ReactNode", "Conteúdo à esquerda e à direita."], ["href / onClick", "string / () => void", "Vira link ou botão."], ["selected", "boolean", "Marca o item atual."]] },
+  { id: "navbar", name: "Navbar", desc: "Barra superior de vidro com marca, links e ações. O item atual tem o sublinhado no destaque.", layout: "full",
+    html: `<nav class="vytra-surface vytra-nav" aria-label="Principal">
+  <span class="vytra-nav__brand">Vytra</span>
+  <ul class="vytra-nav__links">
+    <li><a class="vytra-nav__link" href="#" aria-current="page">Início</a></li>
+    <li><a class="vytra-nav__link" href="#">Projetos</a></li>
+  </ul>
+  <button class="vytra-btn vytra-btn--primary">Novo</button>
+</nav>`,
+    tsx: `<Navbar
+  brand="Vytra"
+  items={[{ label: "Início" }, { label: "Projetos" }]}
+  active="Início"
+  actions={<Button variant="primary">Novo</Button>}
+/>`,
+    props: [["brand", "ReactNode", "Marca à esquerda."], ["items", "{ label, href? }[]", "Links."], ["active", "string", "Rótulo do item atual."], ["onSelect", "(label) => void", "Troca a navegação por uma função."], ["actions", "ReactNode", "Conteúdo à direita."]] },
+  { id: "menu-lateral", name: "Menu lateral", desc: "Navegação para telas grandes. A versão recolhida mostra só os ícones e mantém os textos para leitores de tela. É o menu desta página.", layout: "row", interactive: "sidebar",
+    html: `<nav class="vytra-surface vytra-sidebar" aria-label="Menu">
+  <p class="vytra-sidebar__label">Geral</p>
+  <a class="vytra-sidebar__item" href="#" aria-current="page"><span class="vytra-sidebar__icon">⌂</span><span class="vytra-sidebar__text">Início</span></a>
+  <a class="vytra-sidebar__item" href="#"><span class="vytra-sidebar__icon">▦</span><span class="vytra-sidebar__text">Projetos</span></a>
+  <a class="vytra-sidebar__item" href="#"><span class="vytra-sidebar__icon">⚙</span><span class="vytra-sidebar__text">Ajustes</span></a>
+</nav>
+<!-- recolhido: adicione vytra-sidebar--collapsed -->`,
+    tsx: `<Sidebar collapsed={recolhido}>
+  <SidebarSection label="Geral">
+    <SidebarItem icon="⌂" label="Início" href="/" active />
+    <SidebarItem icon="▦" label="Projetos" href="/projetos" />
+    <SidebarItem icon="⚙" label="Ajustes" href="/ajustes" />
+  </SidebarSection>
+</Sidebar>`,
+    props: [["collapsed", "boolean", "Mostra só os ícones."], ["SidebarItem.label", "string", "Texto (também vira dica no modo recolhido)."], ["SidebarItem.active", "boolean", "Marca a página atual."], ["SidebarItem.href / onClick", "string / () => void", "Link ou botão."]] },
+  { id: "modal", name: "Modal", desc: "Diálogo de vidro com raio de 8 px. Fecha com Esc, com o clique fora e devolve o foco a quem o abriu.", interactive: "modal",
+    html: `<div class="vytra-modal-backdrop vytra-modal--fixed">
+  <div class="vytra-surface vytra-modal" role="dialog" aria-modal="true" aria-labelledby="titulo">
+    <h2 class="vytra-modal__title" id="titulo">Excluir projeto?</h2>
+    <p class="vytra-modal__body">Esta ação não pode ser desfeita.</p>
+    <div class="vytra-modal__actions">
+      <button class="vytra-btn vytra-btn--ghost">Cancelar</button>
+      <button class="vytra-btn vytra-btn--primary">Excluir</button>
+    </div>
+  </div>
+</div>`,
+    tsx: `<Modal
+  open={aberto}
+  title="Excluir projeto?"
+  onClose={() => setAberto(false)}
+  actions={<>
+    <Button variant="ghost" onClick={() => setAberto(false)}>Cancelar</Button>
+    <Button variant="primary" onClick={excluir}>Excluir</Button>
+  </>}
+>
+  Esta ação não pode ser desfeita.
+</Modal>`,
+    props: [["open", "boolean", "Mostra o diálogo."], ["title", "string", "Título (vira o nome acessível)."], ["onClose", "() => void", "Esc, clique fora."], ["actions", "ReactNode", "Botões do rodapé."]] },
+  { id: "notificacao", name: "Notificação", desc: "Aviso curto no canto da tela que some sozinho. Leitores de tela anunciam o texto. Clique nos botões para ver.", interactive: "toast",
+    html: `<div class="vytra-toast-region" role="status" aria-live="polite">
+  <div class="vytra-toast">
+    <span class="vytra-toast__mark"></span>
+    <div class="vytra-toast__body">
+      <p class="vytra-toast__title">Projeto salvo</p>
+      <p class="vytra-toast__text">As mudanças já estão no ar.</p>
+    </div>
+    <button class="vytra-toast__close" aria-label="Fechar">✕</button>
+  </div>
+</div>
+<!-- tons: vytra-toast--danger, vytra-toast--neutral -->`,
+    tsx: `// envolva o app com <ToastProvider>
+const toast = useToast();
+
+toast.show({ title: "Projeto salvo", text: "As mudanças já estão no ar." });
+toast.show({ title: "Falha ao enviar", tone: "danger", duration: 0 });`,
+    props: [["title", "string", "Texto principal."], ["text", "string", "Detalhe opcional."], ["tone", '"accent" | "danger" | "neutral"', "Cor da marca."], ["duration", "number", "Milissegundos; 0 fica até fechar. Padrão 5000."]] },
+  { id: "progresso", name: "Progresso", desc: "Barra fina de 6 px. Sem valor, mostra que algo está em andamento.", layout: "stack", interactive: "progress",
+    html: `<div class="vytra-progress" role="progressbar" aria-label="Enviando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+  <div class="vytra-progress__bar" style="width: 64%"></div>
+</div>
+<div class="vytra-progress vytra-progress--indeterminate" role="progressbar" aria-label="Carregando">
+  <div class="vytra-progress__bar"></div>
+</div>`,
+    tsx: `<Progress value={64} label="Enviando" />
+<Progress label="Carregando" />   {/* indeterminado */}`,
+    props: [["value", "number", "0 a 100; sem valor é indeterminado."], ["label", "string", "Nome acessível (obrigatório)."]] },
+  { id: "tooltip", name: "Tooltip", desc: "Dica curta que aparece no hover e no foco do teclado, e some com Esc. Passe o mouse ou use Tab.",
+    html: `<span class="vytra-tooltip-wrap">
+  <button class="vytra-btn" aria-describedby="dica">Salvar</button>
+  <span class="vytra-tooltip" role="tooltip" id="dica">Salva o rascunho (Ctrl + S)</span>
+</span>
+<span class="vytra-tooltip-wrap">
+  <button class="vytra-btn vytra-btn--ghost" aria-describedby="dica2">Embaixo</button>
+  <span class="vytra-tooltip vytra-tooltip--bottom" role="tooltip" id="dica2">Também pode abrir para baixo</span>
+</span>`,
+    tsx: `<Tooltip content="Salva o rascunho (Ctrl + S)">
+  <Button>Salvar</Button>
+</Tooltip>
+<Tooltip content="Também pode abrir para baixo" placement="bottom">
+  <Button variant="ghost">Embaixo</Button>
+</Tooltip>`,
+    props: [["content", "ReactNode", "Texto da dica."], ["placement", '"top" | "bottom"', "Posição."], ["children", "ReactElement", "Um elemento que recebe foco."]] },
+  { id: "carregamento", name: "Carregamento", desc: "Três tiles que pulsam, a assinatura do Vytra, e blocos de esqueleto que guardam o lugar do conteúdo.", layout: "stack",
+    html: `<span class="vytra-spinner" role="status"><i></i><i></i><i></i><span class="vytra-sr-only">Carregando</span></span>
+<span class="vytra-spinner vytra-spinner--lg" role="status"><i></i><i></i><i></i><span class="vytra-sr-only">Carregando</span></span>
+<div class="vytra-surface vytra-card" style="max-width: 360px">
+  <span class="vytra-skeleton" style="width: 40%"></span>
+  <span class="vytra-skeleton" style="height: 20px; width: 75%"></span>
+  <span class="vytra-skeleton"></span>
+</div>`,
+    tsx: `<Spinner />
+<Spinner size="lg" label="Buscando projetos" />
+
+<Skeleton width="40%" />
+<Skeleton width="75%" height={20} />`,
+    props: [["Spinner.size", '"md" | "lg"', "Tamanho."], ["Spinner.label", "string", "Lido por leitores de tela. Padrão: Carregando."], ["Skeleton.width / height", "number | string", "Tamanho do bloco."]] },
+];
+
+/* ------------------------------------------------------------ render helpers */
+function highlight(code, lang) {
+  let s = esc(code);
+  if (lang === "html" || lang === "tsx") {
+    s = s.replace(/(&lt;\/?)([A-Za-z][\w.-]*)/g, '$1<span class="tok-tag">$2</span>')
+         .replace(/([\w-:]+)(=)(&quot;.*?&quot;)/g, '<span class="tok-attr">$1</span>$2<span class="tok-str">$3</span>');
+  } else {
+    s = s.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tok-str">$1</span>');
+  }
+  return s;
+}
+const LANG_LABEL = { html: "HTML", tsx: "React", css: "CSS", bash: "Terminal", python: "Python", ts: "TypeScript" };
+function codeBlock(el, samples) {
+  const langs = Object.keys(samples);
+  const id = "cb" + Math.random().toString(36).slice(2, 8);
+  el.innerHTML = `<div class="code-bar" role="tablist" aria-label="Linguagem">${langs.map((l, i) =>
+      `<button class="vytra-tab" role="tab" aria-selected="${i === 0}" data-l="${l}" id="${id}-${l}" tabindex="${i === 0 ? 0 : -1}">${LANG_LABEL[l] || l}</button>`).join("")}
+    <button class="vytra-btn vytra-btn--ghost copy" type="button">Copiar</button></div>
+    <pre role="tabpanel" tabindex="0"><code></code></pre>`;
+  const code = $("code", el), pre = $("pre", el);
+  let cur = langs[0];
+  const show = (l) => {
+    cur = l;
+    code.innerHTML = highlight(samples[l], l);
+    pre.setAttribute("aria-labelledby", `${id}-${l}`);
+    $$(".vytra-tab", el).forEach((b) => { const on = b.dataset.l === l; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  };
+  show(cur);
+  $(".code-bar", el).addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b) show(b.dataset.l); });
+  $(".code-bar", el).addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key) || !e.target.dataset.l) return;
+    const i = langs.indexOf(cur), n = langs[(i + (e.key === "ArrowRight" ? 1 : -1) + langs.length) % langs.length];
+    show(n); $(`[data-l="${n}"]`, el).focus();
+  });
+  const copy = $(".copy", el);
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(samples[cur]); copy.textContent = "Copiado"; }
+    catch (e) { copy.textContent = "Selecione e copie"; }
+    setTimeout(() => (copy.textContent = "Copiar"), 1600);
+  });
+}
+
+/* ------------------------------------------------------------ build component sections */
+const LAYOUT = {
+  stack: "stack", grid: "grid2", list: "listw", full: "full", row: "row",
+};
+$("#components").outerHTML = COMPONENTS.map((c) => `
+<section class="doc" id="${c.id}">
+  <span class="kicker">Componentes</span>
+  <h2>${esc(c.name)} <a class="anchor" href="#${c.id}" aria-label="Link para ${esc(c.name)}">#</a></h2>
+  <p>${esc(c.desc)}</p>
+  <div class="demo" data-demo="${c.id}"><div class="${c.layout === "stack" ? "stack" : c.layout === "grid" ? "demo-grid" : c.layout === "list" ? "demo-list" : c.layout === "full" ? "" : "row"}">${c.interactive === "modal" ? "" : c.interactive === "toast" ? "" : c.html}</div></div>
+  <div class="code" data-comp="${c.id}"></div>
+  ${c.props ? `<h3>Propriedades no React</h3><div class="props-wrap"><table class="props"><thead><tr><th>Nome</th><th>Tipo</th><th>O que faz</th></tr></thead><tbody>${c.props.map(([n, t, d]) => `<tr><td><code>${esc(n)}</code></td><td>${esc(t)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+</section>`).join("");
+
+const extraCss = document.createElement("style");
+extraCss.textContent = `.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.demo-grid .vytra-card--interactive{text-align:left;font:inherit;color:inherit}.demo-list{max-width:420px}@media(max-width:600px){.demo-grid{grid-template-columns:minmax(0,1fr)}}`;
+document.head.appendChild(extraCss);
+
+for (const c of COMPONENTS) codeBlock($(`[data-comp="${c.id}"]`), { html: c.html, tsx: c.tsx });
+for (const el of $$("[data-code]")) codeBlock(el, CODE[el.dataset.code]);
+
+/* ------------------------------------------------------------ interactive demos */
+// Tabs
+{
+  const box = $('[data-demo="abas"]');
+  const tabs = $$('[role="tab"]', box), panels = $$('[role="tabpanel"]', box);
+  const pick = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; }); panels.forEach((p) => (p.hidden = p.id !== t.getAttribute("aria-controls"))); };
+  // ids must be unique on this page
+  tabs.forEach((t, i) => { const pid = "demo-p" + (i + 1); t.id = "demo-t" + (i + 1); t.setAttribute("aria-controls", pid); panels[i].id = pid; panels[i].setAttribute("aria-labelledby", t.id); });
+  box.addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) pick(t); });
+  box.addEventListener("keydown", (e) => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const map = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in map)) return; e.preventDefault(); const t = tabs[map[e.key]]; pick(t); t.focus();
+  });
+}
+// Field ids unique
+{ const b = $('[data-demo="campo"]'); $$("input", b).forEach((inp, i) => { const id = "demo-in" + i; const lab = $(`label[for="${inp.id}"]`, b); lab.htmlFor = id; inp.id = id; }); $("#email-erro", b).id = "demo-email-erro"; $("[aria-describedby]", b).setAttribute("aria-describedby", "demo-email-erro"); }
+// Tooltip ids unique
+{ const b = $('[data-demo="tooltip"]'); $$("[role=tooltip]", b).forEach((t, i) => { t.id = "demo-tip" + i; t.previousElementSibling.setAttribute("aria-describedby", t.id); });
+  b.addEventListener("keydown", (e) => { if (e.key === "Escape") $$("[role=tooltip]", b).forEach((t) => (t.dataset.hidden = "true")); });
+  b.addEventListener("focusout", () => $$("[role=tooltip]", b).forEach((t) => delete t.dataset.hidden));
+  b.addEventListener("mouseleave", () => $$("[role=tooltip]", b).forEach((t) => delete t.dataset.hidden)); }
+// Sidebar: toggle collapsed
+{
+  const b = $('[data-demo="menu-lateral"] .row');
+  const nav = $(".vytra-sidebar", b); nav.style.minHeight = "190px";
+  $$(".vytra-sidebar__item", nav).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $$(".vytra-sidebar__item", nav).forEach((x) => x.removeAttribute("aria-current")); a.setAttribute("aria-current", "page"); }));
+  const btn = document.createElement("button"); btn.className = "vytra-btn"; btn.textContent = "Recolher"; btn.setAttribute("aria-pressed", "false");
+  btn.onclick = () => { const on = nav.classList.toggle("vytra-sidebar--collapsed"); btn.textContent = on ? "Expandir" : "Recolher"; btn.setAttribute("aria-pressed", on); };
+  b.appendChild(btn); b.style.alignItems = "flex-start";
+}
+// List: pressed state
+{ const b = $('[data-demo="lista"]'); b.addEventListener("click", (e) => { const it = e.target.closest(".vytra-list__item"); if (!it) return; $$(".vytra-list__item", b).forEach((x) => x.setAttribute("aria-pressed", x === it)); }); }
+// Progress: animate the first bar
+{
+  const bar = $('[data-demo="progresso"] .vytra-progress__bar'), pb = bar.parentElement;
+  const wrap = $('[data-demo="progresso"] .stack');
+  const btn = document.createElement("button"); btn.className = "vytra-btn"; btn.textContent = "Simular envio"; btn.style.justifySelf = "start";
+  let t = null;
+  btn.onclick = () => { clearInterval(t); let v = 0; t = setInterval(() => { v = Math.min(100, v + 7); bar.style.width = v + "%"; pb.setAttribute("aria-valuenow", v); if (v >= 100) { clearInterval(t); toast("Envio concluído", "64 arquivos enviados."); } }, 120); };
+  wrap.appendChild(btn);
+}
+// Modal
+const modalDemo = $('[data-demo="modal"] .row');
+modalDemo.innerHTML = `<button class="vytra-btn vytra-btn--primary" id="open-modal">Abrir modal</button>`;
+const modalHost = document.createElement("div");
+modalHost.innerHTML = `<div class="vytra-modal-backdrop vytra-modal--fixed" id="demo-modal" hidden><div class="vytra-surface vytra-modal" role="dialog" aria-modal="true" aria-labelledby="modal-t" tabindex="-1"><h2 class="vytra-modal__title" id="modal-t">Excluir projeto?</h2><p class="vytra-modal__body">Esta ação não pode ser desfeita.</p><div class="vytra-modal__actions"><button class="vytra-btn vytra-btn--ghost" data-close>Cancelar</button><button class="vytra-btn vytra-btn--primary" data-close data-ok>Excluir</button></div></div></div>`;
+document.body.appendChild(modalHost);
+const modal = $("#demo-modal");
+let opener = null;
+const closeModal = (ok) => { modal.hidden = true; opener && opener.focus(); if (ok) toast("Projeto excluído", "Exemplo: nada foi apagado de verdade.", "neutral"); };
+$("#open-modal").onclick = (e) => { opener = e.currentTarget; modal.hidden = false; $(".vytra-modal", modal).focus(); };
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); const c = e.target.closest("[data-close]"); if (c) closeModal(!!c.dataset.ok); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+// Toast
+const region = $("#toasts");
+function toast(title, text, tone) {
+  const el = document.createElement("div");
+  el.className = "vytra-toast" + (tone ? " vytra-toast--" + tone : "");
+  el.innerHTML = `<span class="vytra-toast__mark"></span><div class="vytra-toast__body"><p class="vytra-toast__title"></p>${text ? '<p class="vytra-toast__text"></p>' : ""}</div><button class="vytra-toast__close" aria-label="Fechar">✕</button>`;
+  $(".vytra-toast__title", el).textContent = title;
+  if (text) $(".vytra-toast__text", el).textContent = text;
+  $(".vytra-toast__close", el).onclick = () => el.remove();
+  region.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+$('[data-demo="notificacao"] .row').innerHTML = `<button class="vytra-btn vytra-btn--primary" data-t="ok">Salvar</button><button class="vytra-btn" data-t="danger">Simular erro</button><button class="vytra-btn vytra-btn--ghost" data-t="neutral">Aviso neutro</button>`;
+$('[data-demo="notificacao"]').addEventListener("click", (e) => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  if (b.dataset.t === "ok") toast("Projeto salvo", "As mudanças já estão no ar.");
+  if (b.dataset.t === "danger") toast("Falha ao enviar", "Verifique a conexão e tente de novo.", "danger");
+  if (b.dataset.t === "neutral") toast("Sincronizando", "Isso pode levar alguns segundos.", "neutral");
+});
+// Navbar demo links shouldn't jump
+$('[data-demo="navbar"]').addEventListener("click", (e) => { const a = e.target.closest(".vytra-nav__link"); if (!a) return; e.preventDefault(); $$(".vytra-nav__link", e.currentTarget).forEach((x) => x.removeAttribute("aria-current")); a.setAttribute("aria-current", "page"); });
+
+/* ------------------------------------------------------------ foundations (read live from the CSS) */
+const COLORS = [
+  ["bg", "Fundo da aplicação."], ["text", "Texto principal e títulos."], ["muted", "Texto secundário, ícones inativos."],
+  ["accent", "Ação principal, seleção, foco."], ["on-accent", "Texto sobre o destaque."], ["glass", "Superfícies de vidro."],
+  ["glass-solid", "Vidro sem blur (fallback)."], ["border", "Borda fina das superfícies."], ["danger", "Erros e ações destrutivas."],
+];
+function paintSwatches() {
+  const cs = getComputedStyle(root);
+  $("#swatches").innerHTML = COLORS.map(([n, u]) => {
+    const v = cs.getPropertyValue("--vytra-" + n).trim();
+    return `<div class="sw"><i style="--c:${esc(v)}"></i><div><b>${n}</b><code>--vytra-${n}</code><code>${esc(v)}</code><small>${esc(u)}</small></div></div>`;
+  }).join("");
+}
+$("#type-scale").innerHTML = [["display", "32px", 300], ["title", "24px", 400], ["subtitle", "18px", 500], ["body", "15px", 400], ["label", "13px", 500], ["caption", "12px", 400]]
+  .map(([n, s, w]) => `<div class="type-row"><code>${n} · ${s} · ${w}</code><span style="font-size:${s};font-weight:${w};line-height:1.25">Geometria, vidro e profundidade</span></div>`).join("");
+$("#space-scale").innerHTML = [["xs", 4], ["sm", 8], ["md", 16], ["lg", 24], ["xl", 32]]
+  .map(([n, v]) => `<div class="scale-row"><code>--vytra-space-${n}</code><span>${v} px</span><i style="width:${v * 4}px"></i></div>`).join("");
+$("#radius-scale").innerHTML = [["sm", 2, "chips, badges"], ["md", 4, "padrão"], ["lg", 8, "modais"]]
+  .map(([n, v, u]) => `<div><i style="border-radius:${v * 3}px"></i><code style="background:none;border:0;padding:0">--vytra-radius-${n}</code><span>${v} px · ${u}</span></div>`).join("");
+$("#radius-scale").insertAdjacentHTML("afterend", `<p class="muted" style="margin-top:10px;font-size:13px">Os quadrados acima estão ampliados 3× para o raio ficar visível.</p>`);
+
+/* ------------------------------------------------------------ theme + accent */
+const ACCENTS = [["#8bbcea", "#2f6ea8", "Azul"], ["#9fd4c4", "#2b7a66", "Verde-água"], ["#e6b98a", "#9a5a1c", "Âmbar"], ["#c3b5ea", "#5b4aa0", "Lavanda"]];
+let theme = "dark", accent = 0;
+try { theme = localStorage.getItem("vytra-docs-theme") || "dark"; accent = +(localStorage.getItem("vytra-docs-accent") || 0); } catch (e) {}
+$(".swatches").innerHTML = ACCENTS.map((a, i) => `<button data-ac="${i}" aria-label="Destaque ${a[2]}" style="background:${a[0]}"></button>`).join("");
+function resolvedLight() { return theme === "light" || (theme === "auto" && matchMedia("(prefers-color-scheme: light)").matches); }
+function applyAll() {
+  root.setAttribute("data-vytra-theme", theme);
+  const a = ACCENTS[accent] || ACCENTS[0];
+  if (accent) root.style.setProperty("--vytra-accent", resolvedLight() ? a[1] : a[0]); else root.style.removeProperty("--vytra-accent");
+  $$("[data-th]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.th === theme));
+  $$("[data-ac]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.ac === accent));
+  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--vytra-bg").trim() || "#10141c";
+  try { localStorage.setItem("vytra-docs-theme", theme); localStorage.setItem("vytra-docs-accent", accent); } catch (e) {}
+  requestAnimationFrame(paintSwatches);
+}
+$$("[data-th]").forEach((b) => (b.onclick = () => { theme = b.dataset.th; applyAll(); }));
+$(".swatches").onclick = (e) => { const b = e.target.closest("[data-ac]"); if (b) { accent = +b.dataset.ac; applyAll(); } };
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => theme === "auto" && applyAll());
+$("#theme-demo").innerHTML = ["dark", "light", "oled", "auto"].map((t) => `<button class="vytra-btn${t === "dark" ? "" : ""}" data-set="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("") + `<span class="muted" style="font-size:14px">Muda o tema desta página.</span>`;
+$("#theme-demo").onclick = (e) => { const b = e.target.closest("[data-set]"); if (b) { theme = b.dataset.set; applyAll(); } };
+applyAll();
+
+/* ------------------------------------------------------------ sidebar nav + scroll spy */
+const NAV = [
+  ["Começar", [["introducao", "Introdução"], ["instalacao", "Instalação"], ["temas", "Temas"]]],
+  ["Fundamentos", [["principios", "Princípios"], ["cores", "Cores"], ["tipografia", "Tipografia"], ["espaco", "Espaço e raio"], ["superficies", "Superfícies"], ["movimento", "Movimento"], ["acessibilidade", "Acessibilidade"]]],
+  ["Componentes", COMPONENTS.map((c) => [c.id, c.name])],
+  ["Plataformas", [["react", "React"], ["python", "Python e Qt"], ["tokens-js", "Tokens em código"]]],
+];
+const side = $("#side");
+side.innerHTML = NAV.map(([g, items]) => `<p class="vytra-sidebar__label">${g}</p>` + items.map(([id, n]) => `<a class="vytra-sidebar__item" href="#${id}">${esc(n)}</a>`).join("")).join("");
+const links = $$(".vytra-sidebar__item", side);
+const spy = new IntersectionObserver((es) => {
+  for (const e of es) if (e.isIntersecting) {
+    links.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+    const cur = links.find((a) => a.hasAttribute("aria-current"));
+    if (cur && innerWidth > 1000) { const r = cur.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.top < sr.top || r.bottom > sr.bottom) cur.scrollIntoView({ block: "nearest" }); }
+  }
+}, { rootMargin: "-20% 0px -70% 0px" });
+$$("main > section[id]").forEach((s) => spy.observe(s));
+// mobile drawer
+const menuBtn = $("#menu-btn");
+const setMenu = (open) => { side.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+menuBtn.onclick = () => setMenu(!side.classList.contains("open"));
+side.addEventListener("click", (e) => { if (e.target.closest("a") && innerWidth <= 1000) setMenu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+}
+</script>
+</body>
+</html>
