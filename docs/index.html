@@ -42,14 +42,23 @@ code,pre{font-family:var(--mono);font-size:13px}
 .mark{display:block;width:34px;height:auto}
 .mark .t{fill:var(--vytra-accent)}.mark .g{fill:var(--vytra-muted);fill-opacity:.35;stroke:var(--vytra-text);stroke-opacity:.45}
 .topbar .grow{flex:1}
-.seg{display:flex;padding:3px;gap:2px;box-shadow:none}
-.seg button{min-height:30px;padding:0 10px;border:0;border-radius:var(--vytra-radius-sm);background:none;color:var(--vytra-muted);font:500 12px var(--vytra-font);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--vytra-accent);color:var(--vytra-on-accent)}
-.swatches{display:flex;gap:6px}
-.swatches button{width:20px;height:20px;padding:0;border-radius:var(--vytra-radius-sm);border:1px solid var(--vytra-border);cursor:pointer}
-.swatches button[aria-pressed=true]{outline:2px solid var(--vytra-text);outline-offset:2px}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:var(--vytra-radius-md);background:none;color:var(--vytra-muted);cursor:pointer;transition:color var(--vytra-transition),background var(--vytra-transition),border-color var(--vytra-transition)}
+.icon-btn:hover,.icon-btn[aria-expanded=true]{color:var(--vytra-text);background:var(--vytra-glass);border-color:var(--vytra-border)}
+.icon-btn:focus-visible{outline:2px solid var(--vytra-accent);outline-offset:2px}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.prefs{position:fixed;top:calc(var(--top) + 8px);right:16px;z-index:60;width:280px;padding:16px;background:var(--vytra-glass-solid);box-shadow:var(--vytra-shadow)}
+.prefs h2{font-size:14px;font-weight:500;letter-spacing:0;margin-bottom:12px}
+.prefs fieldset{border:0;margin:0;padding:0}
+.prefs fieldset+fieldset{margin-top:16px}
+.prefs legend{padding:0;margin-bottom:8px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--vytra-muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opts button{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;font:400 13px var(--vytra-font);color:var(--vytra-text);background:none;border:1px solid var(--vytra-border);border-radius:var(--vytra-radius-md);cursor:pointer;text-align:left}
+.opts button:hover{background:var(--vytra-glass)}
+.opts button[aria-pressed=true]{border-color:var(--vytra-accent);background:var(--vytra-glass)}
+.opts button:focus-visible{outline:2px solid var(--vytra-accent);outline-offset:1px}
+.opts i{width:12px;height:12px;border-radius:var(--vytra-radius-sm);flex:none;border:1px solid var(--vytra-border)}
 .menu-btn{display:none}
-@media(max-width:1000px){.swatches{display:none}.menu-btn{display:inline-flex}}
+@media(max-width:1000px){.menu-btn{display:inline-flex}}
 @media(max-width:560px){.topbar .gh{display:none}.brand span{display:none}}
 </style>
 <header class="topbar vytra-surface">
@@ -60,11 +69,26 @@ code,pre{font-family:var(--mono);font-size:13px}
   </a>
   <span class="vytra-badge">v0.1</span>
   <span class="grow"></span>
-  <div class="swatches" role="group" aria-label="Cor de destaque"></div>
-  <div class="seg vytra-surface" role="group" aria-label="Tema">
-    <button data-th="dark" aria-pressed="true">Dark</button><button data-th="light" aria-pressed="false">Light</button><button data-th="oled" aria-pressed="false">OLED</button><button data-th="auto" aria-pressed="false">Auto</button>
+  <a class="vytra-btn vytra-btn--ghost gh" href="https://github.com/Vicente-PIlonetto/VytraUI">GitHub</a>
+  <button class="icon-btn" id="prefs-btn" aria-label="Aparência" aria-expanded="false" aria-controls="prefs">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+  <div class="prefs vytra-surface" id="prefs" role="dialog" aria-label="Aparência" hidden>
+    <h2>Aparência</h2>
+    <fieldset>
+      <legend>Tema</legend>
+      <div class="opts">
+        <button data-th="dark" aria-pressed="true"><i style="background:#10141c"></i>Escuro</button>
+        <button data-th="light" aria-pressed="false"><i style="background:#eef2f7"></i>Claro</button>
+        <button data-th="oled" aria-pressed="false"><i style="background:#000"></i>OLED</button>
+        <button data-th="auto" aria-pressed="false"><i style="background:linear-gradient(135deg,#10141c 50%,#eef2f7 50%)"></i>Sistema</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Cor de destaque</legend>
+      <div class="opts swatches"></div>
+    </fieldset>
   </div>
-  <a class="vytra-btn gh" href="https://github.com/Vicente-PIlonetto/VytraUI">GitHub</a>
 </header>
 
 <style>
@@ -169,7 +193,7 @@ code,pre{font-family:var(--mono);font-size:13px}
 <section class="doc" id="temas">
   <span class="kicker">Começar</span>
   <h2>Temas</h2>
-  <p>Todos os temas usam os mesmos componentes, espaços e regras geométricas. Mude o tema com o atributo <code>data-vytra-theme</code> no <code>&lt;html&gt;</code> (ou em qualquer elemento) e a cor de destaque com a variável <code>--vytra-accent</code>. Experimente os botões do topo desta página.</p>
+  <p>Todos os temas usam os mesmos componentes, espaços e regras geométricas. Mude o tema com o atributo <code>data-vytra-theme</code> no <code>&lt;html&gt;</code> (ou em qualquer elemento) e a cor de destaque com a variável <code>--vytra-accent</code>. Nesta página, a aparência fica no ícone de engrenagem no canto superior direito.</p>
   <div class="demo"><div class="row" id="theme-demo"></div></div>
   <div class="code" data-code="themes"></div>
 </section>
@@ -200,14 +224,17 @@ code,pre{font-family:var(--mono);font-size:13px}
 <section class="doc" id="cores">
   <span class="kicker">Fundamentos</span>
   <h2>Cores</h2>
-  <p>As cores vêm dos tokens e mudam com o tema. Os valores abaixo são lidos ao vivo da página, então mudam quando você troca o tema no topo. Texto principal e destaque passam em contraste WCAG AA nos três temas.</p>
+  <p>As cores vêm dos tokens e mudam com o tema. Os valores abaixo são lidos ao vivo da página, então mudam quando você troca o tema no ícone de engrenagem. Texto principal e destaque passam em contraste WCAG AA nos três temas.</p>
   <div class="swatch-grid" id="swatches"></div>
 </section>
 
 <style>
-.type-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--vytra-border)}
+.type-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--vytra-border)}
 .type-row:last-child{border-bottom:0}
-.type-row code{background:none;border:0;padding:0;color:var(--vytra-muted)}
+.type-row .meta{display:flex;flex-direction:column;gap:2px}
+.type-row .meta b{font-size:13px;font-weight:500}
+.type-row .meta code{background:none;border:0;padding:0;color:var(--vytra-muted);font-size:12px}
+.type-row .sample{overflow-wrap:anywhere}
 @media(max-width:600px){.type-row{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <section class="doc" id="tipografia">
@@ -786,7 +813,7 @@ function paintSwatches() {
   }).join("");
 }
 $("#type-scale").innerHTML = [["display", "32px", 300], ["title", "24px", 400], ["subtitle", "18px", 500], ["body", "15px", 400], ["label", "13px", 500], ["caption", "12px", 400]]
-  .map(([n, s, w]) => `<div class="type-row"><code>${n} · ${s} · ${w}</code><span style="font-size:${s};font-weight:${w};line-height:1.25">Geometria, vidro e profundidade</span></div>`).join("");
+  .map(([n, s, w]) => `<div class="type-row"><div class="meta"><b>${n}</b><code>${s} · ${w}</code></div><span class="sample" style="font-size:${s};font-weight:${w};line-height:1.25">Geometria, vidro e profundidade</span></div>`).join("");
 $("#space-scale").innerHTML = [["xs", 4], ["sm", 8], ["md", 16], ["lg", 24], ["xl", 32]]
   .map(([n, v]) => `<div class="scale-row"><code>--vytra-space-${n}</code><span>${v} px</span><i style="width:${v * 4}px"></i></div>`).join("");
 $("#radius-scale").innerHTML = [["sm", 2, "chips, badges"], ["md", 4, "padrão"], ["lg", 8, "modais"]]
@@ -797,7 +824,7 @@ $("#radius-scale").insertAdjacentHTML("afterend", `<p class="muted" style="margi
 const ACCENTS = [["#8bbcea", "#2f6ea8", "Azul"], ["#9fd4c4", "#2b7a66", "Verde-água"], ["#e6b98a", "#9a5a1c", "Âmbar"], ["#c3b5ea", "#5b4aa0", "Lavanda"]];
 let theme = "dark", accent = 0;
 try { theme = localStorage.getItem("vytra-docs-theme") || "dark"; accent = +(localStorage.getItem("vytra-docs-accent") || 0); } catch (e) {}
-$(".swatches").innerHTML = ACCENTS.map((a, i) => `<button data-ac="${i}" aria-label="Destaque ${a[2]}" style="background:${a[0]}"></button>`).join("");
+$(".swatches").innerHTML = ACCENTS.map((a, i) => `<button data-ac="${i}"><i style="background:${a[0]}"></i>${a[2]}</button>`).join("");
 function resolvedLight() { return theme === "light" || (theme === "auto" && matchMedia("(prefers-color-scheme: light)").matches); }
 function applyAll() {
   root.setAttribute("data-vytra-theme", theme);
@@ -815,6 +842,13 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => the
 $("#theme-demo").innerHTML = ["dark", "light", "oled", "auto"].map((t) => `<button class="vytra-btn${t === "dark" ? "" : ""}" data-set="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("") + `<span class="muted" style="font-size:14px">Muda o tema desta página.</span>`;
 $("#theme-demo").onclick = (e) => { const b = e.target.closest("[data-set]"); if (b) { theme = b.dataset.set; applyAll(); } };
 applyAll();
+
+/* ------------------------------------------------------------ appearance panel */
+const prefs = $("#prefs"), prefsBtn = $("#prefs-btn");
+const setPrefs = (open) => { prefs.hidden = !open; prefsBtn.setAttribute("aria-expanded", open); if (open) $("[aria-pressed=true]", prefs)?.focus(); };
+prefsBtn.onclick = () => setPrefs(prefs.hidden);
+document.addEventListener("click", (e) => { if (!prefs.hidden && !prefs.contains(e.target) && !prefsBtn.contains(e.target)) setPrefs(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !prefs.hidden) { setPrefs(false); prefsBtn.focus(); } });
 
 /* ------------------------------------------------------------ sidebar nav + scroll spy */
 const NAV = [
